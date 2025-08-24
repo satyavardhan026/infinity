@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Bank Account - Infinity Bank of India</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Account Creation Page Styles */
+.account-types {
+    padding: 4rem 0;
+    background: var(--bg-secondary);
+}
+
+.account-type-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.account-type-card {
+    background: var(--bg-primary);
+    padding: 2.5rem;
+    border-radius: var(--border-radius-xl);
+    text-align: center;
+    transition: var(--transition-normal);
+    border: 2px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.account-type-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 6px;
+    background: var(--gradient-primary);
+    transition: var(--transition-normal);
+}
+
+.account-type-card:hover,
+.account-type-card.selected {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--primary-color);
+}
+
+.account-type-card:hover::before,
+.account-type-card.selected::before {
+    left: 0;
+}
+
+.account-type-card.selected {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+    color: var(--text-white);
+}
+
+.account-type-card.selected .account-features .feature {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.account-type-card.selected .account-features .feature i {
+    color: var(--text-white);
+}
+
+.account-type-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    transition: var(--transition-normal);
+}
+
+.account-type-card:hover .account-type-icon {
+    transform: scale(1.1) rotate(10deg);
+}
+
+.account-type-card.selected .account-type-icon {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.account-type-icon i {
+    font-size: 2rem;
+    color: var(--text-white);
+}
+
+.account-features {
+    margin: 2rem 0;
+    text-align: left;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    color: var(--text-secondary);
+    transition: var(--transition-fast);
+}
+
+.feature i {
+    color: var(--secondary-color);
+    margin-right: 0.75rem;
+    font-size: 1rem;
+}
+/* Form Progress Indicator */
+.form-progress {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.form-progress::before {
+    content: '';
+    position: absolute;
+    top: 25px;
+    left: 25%;
+    right: 25%;
+    height: 2px;
+    background: var(--border-color);
+    z-index: 1;
+}
+
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    position: relative;
+    z-index: 2;
+}
+
+.step-number {
+    width: 50px;
+    height: 50px;
+    background: var(--bg-tertiary);
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--text-secondary);
+    transition: var(--transition-normal);
+    margin-bottom: 0.5rem;
+}
+
+.step-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    transition: var(--transition-normal);
+}
+
+.progress-step.active .step-number {
+    background: var(--gradient-primary);
+    color: var(--text-white);
+    border-color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.progress-step.active .step-label {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.progress-step.completed .step-number {
+    background: var(--gradient-secondary);
+    color: var(--text-white);
+    border-color: var(--secondary-color);
+}
+
+.progress-step.completed .step-number::before {
+    content: '✓';
+    font-size: 1.2rem;
+}
+
+.progress-step.completed .step-label {
+    color: var(--secondary-color);
+}
+
+/* Multi-Step Form */
+.application-form {
+    background: var(--bg-primary);
+    border-radius: var(--border-radius-xl);
+    padding: 3rem;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+    margin-top: 2rem;
+}
+
+.form-step {
+    display: none;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.form-step.active {
+    display: block;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-section {
+    margin-bottom: 2rem;
+}
+
+.form-section h3 {
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.form-section h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: var(--gradient-primary);
+    border-radius: 2px;
+}
+
+.form-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-light);
+    margin-top: 2rem;
+}
+
+.form-navigation .btn {
+    min-width: 120px;
+}
+
+/* Document Upload */
+.document-upload-section {
+    display: grid;
+    gap: 2rem;
+}
+
+.document-type {
+    background: var(--bg-secondary);
+    padding: 2rem;
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--border-color);
+}
+
+.document-type h4 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    font-size: 1.125rem;
+}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-university"></i>
+                    <span>Infinity Bank of India</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="services.html" class="nav-link">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Open Your Bank Account</h1>
+            <p>Start your banking journey with us in just a few simple steps</p>
+        </div>
+    </section>
+
+    <!-- Account Types -->
+    <section class="account-types">
+        <div class="container">
+            <h2 class="section-title">Choose Your Account Type</h2>
+            <div class="account-type-grid">
+                <div class="account-type-card" data-account-type="savings">
+                    <div class="account-type-icon">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <h3>Savings Account</h3>
+                    <p>Perfect for individuals looking to save and earn interest on their deposits</p>
+                    <div class="account-features">
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>No minimum balance</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>4% interest per annum</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Free debit card</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Mobile & Internet banking</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary select-account-btn">Select This Account</button>
+                </div>
+
+                <div class="account-type-card" data-account-type="current">
+                    <div class="account-type-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Current Account</h3>
+                    <p>Ideal for businesses and professionals with high transaction volumes</p>
+                    <div class="account-features">
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Unlimited transactions</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Overdraft facility</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Business banking services</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Dedicated relationship manager</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary select-account-btn">Select This Account</button>
+                </div>
+
+                <div class="account-type-card" data-account-type="student">
+                    <div class="account-type-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Student Account</h3>
+                    <p>Special account for students with exclusive benefits and no charges</p>
+                    <div class="account-features">
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Zero balance account</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>No maintenance charges</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Student discounts</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Educational loan benefits</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary select-account-btn">Select This Account</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Form -->
+    <section class="account-application" id="applicationForm" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Account Application Form</h2><br><br>
+
+            <form class="application-form" id="accountApplicationForm">
+                <input type="hidden" id="selectedAccountType" name="accountType">
+
+                <!-- Step 1: Personal Details -->
+                <div class="form-step active" data-step="1">
+                    <div class="form-section">
+                        <h3>Personal Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dateOfBirth">Date of Birth *</label>
+                                <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">Gender *</label>
+                                <select id="gender" name="gender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fatherName">Father's Name *</label>
+                                <input type="text" id="fatherName" name="fatherName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="motherName">Mother's Name *</label>
+                                <input type="text" id="motherName" name="motherName" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="occupation">Occupation *</label>
+                                <select id="occupation" name="occupation" required>
+                                    <option value="">Select Occupation</option>
+                                    <option value="student">Student</option>
+                                    <option value="employed">Employed</option>
+                                    <option value="self-employed">Self Employed</option>
+                                    <option value="business">Business</option>
+                                    <option value="retired">Retired</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="income">Annual Income *</label>
+                                <select id="income" name="income" required>
+                                    <option value="">Select Income Range</option>
+                                    <option value="below-2">Below ₹2 Lakh</option>
+                                    <option value="2-5">₹2 - ₹5 Lakh</option>
+                                    <option value="5-10">₹5 - ₹10 Lakh</option>
+                                    <option value="10-25">₹10 - ₹25 Lakh</option>
+                                    <option value="above-25">Above ₹25 Lakh</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div><br>
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-primary next-step">Next Step</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Contact Information -->
+                <div class="form-step" data-step="2"><br><br>
+                    <div class="form-section">
+                        <h3>Contact Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="mobile">Mobile Number *</label>
+                                <input type="text" id="mobile" name="mobile" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Current Address *</label>
+                            <textarea id="address" name="address" rows="3" required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City *</label>
+                                <input type="text" id="city" name="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="state">State *</label>
+                                <select id="state" name="state" required>
+                                    <option value="">Select State</option>
+                                    <option value="andhra-pradesh">Andhra Pradesh</option>
+                                    <option value="assam">Assam</option>
+                                    <option value="bihar">Bihar</option>
+                                    <option value="gujarat">Gujarat</option>
+                                    <option value="haryana">Haryana</option>
+                                    <option value="karnataka">Karnataka</option>
+                                    <option value="kerala">Kerala</option>
+                                    <option value="madhya-pradesh">Madhya Pradesh</option>
+                                    <option value="maharashtra">Maharashtra</option>
+                                    <option value="rajasthan">Rajasthan</option>
+                                    <option value="tamil-nadu">Tamil Nadu</option>
+                                    <option value="telangana">Telangana</option>
+                                    <option value="uttar-pradesh">Uttar Pradesh</option>
+                                    <option value="west-bengal">West Bengal</option>
+                                    <option value="west-bengal">West Bengal</option>
+                                    <option value="west-bengal">West Bengal</option>
+                                    <option value="west-bengal">West Bengal</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="pincode">PIN Code *</label>
+                                <input type="text" id="pincode" name="pincode" pattern="[0-9]{6}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="branch">Preferred Branch *</label>
+                                <select id="branch" name="branch" required>
+                                    <option value="">Select Branch</option>
+                                    <option value="mumbai-fort">Mumbai - Fort</option>
+                                    <option value="delhi-cp">Delhi - Connaught Place</option>
+                                    <option value="bangalore-mg-road">Bangalore - MG Road</option>
+                                    <option value="chennai-t-nagar">Chennai - T Nagar</option>
+                                    <option value="hyderabad-hitech">Hyderabad - Hitech City</option>
+                                    <option value="ongole-Ram Nagar">Ongole - Ram Nagar</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div><br>
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-outline prev-step">Previous</button>
+                        <button type="button" class="btn btn-primary next-step">Next Step</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Documents -->
+                <div class="form-step" data-step="3"><br><br>
+                    <div class="form-section">
+                        <h3>Document Upload</h3>
+                        <div class="document-upload-section">
+                            <div class="document-type">
+                                <h4>Identity Proof *</h4>
+                                <div class="document-options">
+                                    <label class="document-option">
+                                        <input type="radio" name="identityProof" value="aadhar" required>
+                                        <span>Aadhar Card</span>
+                                    </label>
+                                    <label class="document-option">
+                                        <input type="radio" name="identityProof" value="passport" required>
+                                        <span>Passport</span>
+                                    </label>
+                                    <label class="document-option">
+                                        <input type="radio" name="identityProof" value="voter-id" required>
+                                        <span>Voter ID</span>
+                                    </label>
+                                    <label class="document-option">
+                                        <input type="radio" name="identityProof" value="driving-license" required>
+                                        <span>Driving License</span>
+                                    </label>
+                                </div>
+                                <div class="file-upload">
+                                    <input type="file" id="identityFile" name="identityFile" accept="image/*,application/pdf" required>
+                                    <label for="identityFile" class="file-upload-label">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <span>Upload Identity Proof</span>
+                                    </label>
+                                </div>
+                            </div><br>
+
+                            <div class="document-type">
+                                <h4>Address Proof *</h4>
+                                <div class="document-options">
+                                    <label class="document-option">
+                                        <input type="radio" name="addressProof" value="aadhar" required>
+                                        <span>Aadhar Card</span>
+                                    </label>
+                                    <label class="document-option">
+                                        <input type="radio" name="addressProof" value="utility-bill" required>
+                                        <span>Utility Bill</span>
+                                    </label>
+                                    <label class="document-option">
+                                        <input type="radio" name="addressProof" value="rent-agreement" required>
+                                        <span>Rent Agreement</span>
+                                    </label>
+                                    <label class="document-option">
+                                        <input type="radio" name="addressProof" value="bank-statement" required>
+                                        <span>Bank Statement</span>
+                                    </label>
+                                </div>
+                                <div class="file-upload">
+                                    <input type="file" id="addressFile" name="addressFile" accept="image/*,application/pdf" required>
+                                    <label for="addressFile" class="file-upload-label">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <span>Upload Address Proof</span>
+                                    </label>
+                                </div>
+                            </div><br>
+
+                            <div class="document-type">
+                                <h4>Photograph *</h4>
+                                <div class="file-upload">
+                                    <input type="file" id="photoFile" name="photoFile" accept="image/*" required>
+                                    <label for="photoFile" class="file-upload-label">
+                                        <i class="fas fa-camera"></i>
+                                        <span>Upload Photograph</span>
+                                    </label>
+                                </div>
+                            </div><br>
+
+                            <div class="document-type">
+                                <h4>Signature *</h4>
+                                <div class="file-upload">
+                                    <input type="file" id="signatureFile" name="signatureFile" accept="image/*" required>
+                                    <label for="signatureFile" class="file-upload-label">
+                                        <i class="fas fa-signature"></i>
+                                        <span>Upload Signature</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div><br>
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-outline prev-step">Previous</button>
+                        <button type="button" class="btn btn-primary next-step">Next Step</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Review -->
+                <div class="form-step" data-step="4"><br><br>
+                    <div class="form-section">
+                        <h3>Review Your Application</h3>
+                        <div id="applicationReview" class="application-review">
+                            <!-- Review content will be populated by JavaScript -->
+                        </div>
+                        
+
+                    </div><br>
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-outline prev-step">Previous</button>
+                        <button type="submit" class="btn btn-primary">Submit Application</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Requirements -->
+    <section class="requirements">
+        <div class="container">
+            <h2 class="section-title">What You Need</h2>
+            <div class="requirements-grid">
+                <div class="requirement-item">
+                    <div class="requirement-icon">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h3>Identity Proof</h3>
+                    <p>Aadhar Card, Passport, Voter ID, or Driving License</p>
+                </div>
+                <div class="requirement-item">
+                    <div class="requirement-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Address Proof</h3>
+                    <p>Utility Bill, Rent Agreement, or Bank Statement</p>
+                </div>
+                <div class="requirement-item">
+                    <div class="requirement-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Recent Photograph</h3>
+                    <p>Passport size photograph (not older than 6 months)</p>
+                </div>
+                <div class="requirement-item">
+                    <div class="requirement-icon">
+                        <i class="fas fa-signature"></i>
+                    </div>
+                    <h3>Signature</h3>
+                    <p>Clear image of your signature on white paper</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits">
+        <div class="container">
+            <h2 class="section-title">Why Choose Infinity Bank?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure Banking</h3>
+                    <p>Advanced security measures to protect your money and personal information</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Digital Banking</h3>
+                    <p>Award-winning mobile app and internet banking for 24/7 access</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Customer Support</h3>
+                    <p>Dedicated customer support team available round the clock</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>Wide Network</h3>
+                    <p>1000+ branches and 10,000+ ATMs across India</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-university"></i>
+                        <span>Infinity Bank of India</span>
+                    </div>
+                    <p>Your trusted banking partner since 1999. We provide comprehensive financial solutions to help you achieve your dreams.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="account-creation.html">Account Opening</a></li>
+                        <li><a href="loan-application.html">Loans</a></li>
+                        <li><a href="credit-card-application.html">Credit Cards</a></li>
+                        <li><a href="debit-card-application.html">Debit Cards</a></li>
+                        <li><a href="internet-banking-login.html">Internet Banking</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 1800-123-INFINITY</li>
+                        <li><i class="fas fa-envelope"></i> info@infinitybank.in</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Mumbai, Maharashtra, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Infinity Bank of India. All rights reserved. | Privacy Policy | Terms & Conditions</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="account-creation.js"></script>
+</body>
+</html>

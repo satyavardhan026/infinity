@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Application - Infinity Bank of India</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-university"></i>
+                    <span>Infinity Bank of India</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link active">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="services.html" class="nav-link">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Loan Application</h1>
+                <p>Apply for your desired loan with competitive interest rates and flexible terms</p>
+            </div>
+        </section>
+
+        <!-- Loan Type Selection -->
+        <section class="loan-selection section" id="loan-selection">
+            <div class="container">
+                <h2 class="section-title">Choose Your Loan Type</h2>
+                <div class="loan-types-grid">
+                    <div class="loan-type-card" data-loan-type="car">
+                        <div class="loan-type-header">
+                            <div class="loan-type-icon">
+                                <i class="fas fa-car"></i>
+                            </div>
+                            <h3>Car Loan</h3>
+                            <p class="loan-rate">Starting from 7.5% p.a.</p>
+                        </div>
+                        <div class="loan-type-content">
+                            <ul class="loan-type-features">
+                                <li>Up to 90% financing</li>
+                                <li>Tenure up to 7 years</li>
+                                <li>Quick approval in 48 hours</li>
+                                <li>Competitive interest rates</li>
+                                <li>Minimal documentation</li>
+                            </ul>
+                            <div class="loan-type-eligibility">
+                                <h4>Eligibility</h4>
+                                <p>Age: 21-65 years, Monthly Income: ₹25,000+</p>
+                            </div>
+                            <button class="btn btn-primary loan-select-btn">Select Car Loan</button>
+                        </div>
+                    </div>
+
+                    <div class="loan-type-card" data-loan-type="home">
+                        <div class="loan-type-header">
+                            <div class="loan-type-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <h3>Home Loan</h3>
+                            <p class="loan-rate">Starting from 6.8% p.a.</p>
+                        </div>
+                        <div class="loan-type-content">
+                            <ul class="loan-type-features">
+                                <li>Up to 85% financing</li>
+                                <li>Tenure up to 30 years</li>
+                                <li>Tax benefits under Section 80C</li>
+                                <li>Balance transfer facility</li>
+                                <li>Part prepayment allowed</li>
+                            </ul>
+                            <div class="loan-type-eligibility">
+                                <h4>Eligibility</h4>
+                                <p>Age: 23-62 years, Monthly Income: ₹35,000+</p>
+                            </div>
+                            <button class="btn btn-primary loan-select-btn">Select Home Loan</button>
+                        </div>
+                    </div>
+
+                    <div class="loan-type-card" data-loan-type="personal">
+                        <div class="loan-type-header">
+                            <div class="loan-type-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3>Personal Loan</h3>
+                            <p class="loan-rate">Starting from 10.5% p.a.</p>
+                        </div>
+                        <div class="loan-type-content">
+                            <ul class="loan-type-features">
+                                <li>No collateral required</li>
+                                <li>Instant approval</li>
+                                <li>Flexible EMI options</li>
+                                <li>Amount up to ₹40 lakhs</li>
+                                <li>Minimal documentation</li>
+                            </ul>
+                            <div class="loan-type-eligibility">
+                                <h4>Eligibility</h4>
+                                <p>Age: 21-60 years, Monthly Income: ₹20,000+</p>
+                            </div>
+                            <button class="btn btn-primary loan-select-btn">Select Personal Loan</button>
+                        </div>
+                    </div>
+
+                    <div class="loan-type-card" data-loan-type="health">
+                        <div class="loan-type-header">
+                            <div class="loan-type-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <h3>Health Loan</h3>
+                            <p class="loan-rate">Starting from 9.5% p.a.</p>
+                        </div>
+                        <div class="loan-type-content">
+                            <ul class="loan-type-features">
+                                <li>Medical emergency coverage</li>
+                                <li>Cashless facility at network hospitals</li>
+                                <li>Quick disbursement</li>
+                                <li>Flexible repayment</li>
+                                <li>No prepayment charges</li>
+                            </ul>
+                            <div class="loan-type-eligibility">
+                                <h4>Eligibility</h4>
+                                <p>Age: 21-65 years, Monthly Income: ₹15,000+</p>
+                            </div>
+                            <button class="btn btn-primary loan-select-btn">Select Health Loan</button>
+                        </div>
+                    </div>
+
+                    <div class="loan-type-card" data-loan-type="business">
+                        <div class="loan-type-header">
+                            <div class="loan-type-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <h3>Business Loan</h3>
+                            <p class="loan-rate">Starting from 8.5% p.a.</p>
+                        </div>
+                        <div class="loan-type-content">
+                            <ul class="loan-type-features">
+                                <li>Working capital financing</li>
+                                <li>Equipment purchase loans</li>
+                                <li>Business expansion loans</li>
+                                <li>Overdraft facility</li>
+                                <li>Collateral-free options available</li>
+                            </ul>
+                            <div class="loan-type-eligibility">
+                                <h4>Eligibility</h4>
+                                <p>Business vintage: 2+ years, Annual turnover: ₹10 lakhs+</p>
+                            </div>
+                            <button class="btn btn-primary loan-select-btn">Select Business Loan</button>
+                        </div>
+                    </div>
+
+                    <div class="loan-type-card" data-loan-type="education">
+                        <div class="loan-type-header">
+                            <div class="loan-type-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3>Education Loan</h3>
+                            <p class="loan-rate">Starting from 8.0% p.a.</p>
+                        </div>
+                        <div class="loan-type-content">
+                            <ul class="loan-type-features">
+                                <li>100% fee financing</li>
+                                <li>Study abroad programs covered</li>
+                                <li>Moratorium period available</li>
+                                <li>Tax benefits under Section 80E</li>
+                                <li>Parent/Guardian as co-applicant</li>
+                            </ul>
+                            <div class="loan-type-eligibility">
+                                <h4>Eligibility</h4>
+                                <p>Age: 18-35 years, Admission confirmed</p>
+                            </div>
+                            <button class="btn btn-primary loan-select-btn">Select Education Loan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loan Application Form -->
+        <section class="loan-application section" id="loan-application" style="display: none;">
+            <div class="container">
+
+                <div class="application-form">
+                    <div class="form-header">
+                        <h2 id="loan-form-title">Car Loan Application</h2>
+                        <p id="loan-form-description">Please fill in all the required details accurately</p>
+                    </div>
+
+                    <form id="loanApplicationForm">
+                        <!-- Step 1: Personal Details -->
+                        <div class="form-step active" id="step-1">
+                            <div class="form-section">
+                                <h3>Personal Information</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Full Name *</label>
+                                        <input type="text" id="fullName" name="fullName" required>
+                                        <span class="form-error" id="fullNameError"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Date of Birth *</label>
+                                        <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+                                        <span class="form-error" id="dateOfBirthError"></span>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Gender *</label>
+                                        <select id="gender" name="gender" required>
+                                            <option value="">Select Gender</option>
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                        <span class="form-error" id="genderError"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Marital Status *</label>
+                                        <select id="maritalStatus" name="maritalStatus" required>
+                                            <option value="">Select Status</option>
+                                            <option value="single">Single</option>
+                                            <option value="married">Married</option>
+                                            <option value="divorced">Divorced</option>
+                                            <option value="widowed">Widowed</option>
+                                        </select>
+                                        <span class="form-error" id="maritalStatusError"></span>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Mobile Number *</label>
+                                        <input type="text" id="mobileNumber" name="mobileNumber" placeholder="10-digit mobile number" required>
+                                        <span class="form-error" id="mobileNumberError"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email Address *</label>
+                                        <input type="email" id="emailAddress" name="emailAddress" required>
+                                        <span class="form-error" id="emailAddressError"></span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Present Address *</label>
+                                    <textarea id="presentAddress" name="presentAddress" rows="3" required></textarea>
+                                    <span class="form-error" id="presentAddressError"></span>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>PIN Code *</label>
+                                        <input type="text" id="pinCode" name="pinCode" pattern="[0-9]{6}" required>
+                                        <span class="form-error" id="pinCodeError"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Years at Current Address *</label>
+                                        <select id="yearsAtAddress" name="yearsAtAddress" required>
+                                            <option value="">Select Years</option>
+                                            <option value="less-than-1">Less than 1 year</option>
+                                            <option value="1-2">1-2 years</option>
+                                            <option value="2-5">2-5 years</option>
+                                            <option value="more-than-5">More than 5 years</option>
+                                        </select>
+                                        <span class="form-error" id="yearsAtAddressError"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-navigation">
+                                <button type="button" class="btn btn-outline" disabled>Previous</button>
+                                <button type="button" class="btn btn-primary next-step">Next</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Employment & Income -->
+                        <div class="form-step" id="step-2">
+                            <div class="form-section">
+                                <h3>Employment Information</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Employment Type *</label>
+                                        <select id="employmentType" name="employmentType" required>
+                                            <option value="">Select Employment Type</option>
+                                            <option value="salaried">Salaried</option>
+                                            <option value="self-employed">Self Employed</option>
+                                            <option value="business">Business Owner</option>
+                                            <option value="professional">Professional</option>
+                                        </select>
+                                        <span class="form-error" id="employmentTypeError"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Company/Organization Name *</label>
+                                        <input type="text" id="companyName" name="companyName" required>
+                                        <span class="form-error" id="companyNameError"></span>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Designation *</label>
+                                        <input type="text" id="designation" name="designation" required>
+                                        <span class="form-error" id="designationError"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Years of Experience *</label>
+                                        <select id="experience" name="experience" required>
+                                            <option value="">Select Experience</option>
+                                            <option value="less-than-1">Less than 1 year</option>
+                                            <option value="1-2">1-2 years</option>
+                                            <option value="2-5">2-5 years</option>
+                                            <option value="5-10">5-10 years</option>
+                                            <option value="more-than-10">More than 10 years</option>
+                                        </select>
+                                        <span class="form-error" id="experienceError"></span>
+                                    </div>
+                                </div>
+                                <div class="form-section">
+                                    <h3>Income Details</h3>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Monthly Gross Income *</label>
+                                            <input type="number" id="grossIncome" name="grossIncome" min="0" required>
+                                            <span class="form-error" id="grossIncomeError"></span>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Monthly Net Income *</label>
+                                            <input type="number" id="netIncome" name="netIncome" min="0" required>
+                                            <span class="form-error" id="netIncomeError"></span>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Other Monthly Income</label>
+                                            <input type="number" id="otherIncome" name="otherIncome" min="0">
+                                            <span class="form-error" id="otherIncomeError"></span>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Monthly EMI Obligations</label>
+                                            <input type="number" id="emiObligations" name="emiObligations" min="0">
+                                            <span class="form-error" id="emiObligationsError"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-navigation">
+                                <button type="button" class="btn btn-outline prev-step">Previous</button>
+                                <button type="button" class="btn btn-primary next-step">Next</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Loan Details -->
+                        <div class="form-step" id="step-3">
+                            <div class="form-section">
+                                <h3 id="loan-details-title">Car Loan Details</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Loan Amount Required *</label>
+                                        <input type="number" id="loanAmount" name="loanAmount" min="50000" required>
+                                        <span class="form-error" id="loanAmountError"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Preferred Tenure *</label>
+                                        <select id="loanTenure" name="loanTenure" required>
+                                            <option value="">Select Tenure</option>
+                                            <option value="1">1 Year</option>
+                                            <option value="2">2 Years</option>
+                                            <option value="3">3 Years</option>
+                                            <option value="4">4 Years</option>
+                                            <option value="5">5 Years</option>
+                                            <option value="7">7 Years</option>
+                                            <option value="10">10 Years</option>
+                                            <option value="15">15 Years</option>
+                                            <option value="20">20 Years</option>
+                                            <option value="25">25 Years</option>
+                                            <option value="30">30 Years</option>
+                                        </select>
+                                        <span class="form-error" id="loanTenureError"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Loan-specific fields (will be shown based on loan type) -->
+                                <div class="loan-specific-fields">
+                                    <!-- Car Loan specific -->
+                                    <div class="car-loan-fields loan-fields" style="display: none;">
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label>Vehicle Type *</label>
+                                                <select id="vehicleType" name="vehicleType">
+                                                    <option value="">Select Vehicle Type</option>
+                                                    <option value="new">New Car</option>
+                                                    <option value="used">Used Car</option>
+                                                </select>
+                                                <span class="form-error" id="vehicleTypeError"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Vehicle Brand *</label>
+                                                <input type="text" id="vehicleBrand" name="vehicleBrand">
+                                                <span class="form-error" id="vehicleBrandError"></span>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label>Vehicle Model *</label>
+                                                <input type="text" id="vehicleModel" name="vehicleModel">
+                                                <span class="form-error" id="vehicleModelError"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Vehicle Price *</label>
+                                                <input type="number" id="vehiclePrice" name="vehiclePrice" min="0">
+                                                <span class="form-error" id="vehiclePriceError"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Home Loan specific -->
+                                    <div class="home-loan-fields loan-fields" style="display: none;">
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label>Property Type *</label>
+                                                <select id="propertyType" name="propertyType">
+                                                    <option value="">Select Property Type</option>
+                                                    <option value="apartment">Apartment</option>
+                                                    <option value="villa">Villa</option>
+                                                    <option value="plot">Plot</option>
+                                                    <option value="commercial">Commercial</option>
+                                                </select>
+                                                <span class="form-error" id="propertyTypeError"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Property Value *</label>
+                                                <input type="number" id="propertyValue" name="propertyValue" min="0">
+                                                <span class="form-error" id="propertyValueError"></span>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Property Address *</label>
+                                            <textarea id="propertyAddress" name="propertyAddress" rows="3"></textarea>
+                                            <span class="form-error" id="propertyAddressError"></span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Business Loan specific -->
+                                    <div class="business-loan-fields loan-fields" style="display: none;">
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label>Business Type *</label>
+                                                <select id="businessType" name="businessType">
+                                                    <option value="">Select Business Type</option>
+                                                    <option value="partnership">Partnership</option>
+                                                    <option value="proprietorship">Proprietorship</option>
+                                                    <option value="pvt-ltd">Private Limited</option>
+                                                    <option value="public-ltd">Public Limited</option>
+                                                    <option value="llp">Limited Liability Partnership</option>
+                                                </select>
+                                                <span class="form-error" id="businessTypeError"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Business Vintage *</label>
+                                                <select id="businessVintage" name="businessVintage">
+                                                    <option value="">Select Vintage</option>
+                                                    <option value="1-2">1-2 Years</option>
+                                                    <option value="2-5">2-5 Years</option>
+                                                    <option value="5-10">5-10 Years</option>
+                                                    <option value="more-than-10">More than 10 Years</option>
+                                                </select>
+                                                <span class="form-error" id="businessVintageError"></span>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label>Annual Turnover *</label>
+                                                <input type="number" id="annualTurnover" name="annualTurnover" min="0">
+                                                <span class="form-error" id="annualTurnoverError"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Loan Purpose *</label>
+                                                <select id="loanPurpose" name="loanPurpose">
+                                                    <option value="">Select Purpose</option>
+                                                    <option value="working-capital">Working Capital</option>
+                                                    <option value="equipment">Equipment Purchase</option>
+                                                    <option value="expansion">Business Expansion</option>
+                                                    <option value="inventory">Inventory</option>
+                                                </select>
+                                                <span class="form-error" id="loanPurposeError"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Education Loan specific -->
+                                    <div class="education-loan-fields loan-fields" style="display: none;">
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label>Course Type *</label>
+                                                <select id="courseType" name="courseType">
+                                                    <option value="">Select Course Type</option>
+                                                    <option value="undergraduate">Undergraduate</option>
+                                                    <option value="postgraduate">Postgraduate</option>
+                                                    <option value="diploma">Diploma</option>
+                                                    <option value="professional">Professional Course</option>
+                                                </select>
+                                                <span class="form-error" id="courseTypeError"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Institution Name *</label>
+                                                <input type="text" id="institutionName" name="institutionName">
+                                                <span class="form-error" id="institutionNameError"></span>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label>Course Duration *</label>
+                                                <select id="courseDuration" name="courseDuration">
+                                                    <option value="">Select Duration</option>
+                                                    <option value="1">1 Year</option>
+                                                    <option value="2">2 Years</option>
+                                                    <option value="3">3 Years</option>
+                                                    <option value="4">4 Years</option>
+                                                    <option value="5">5 Years</option>
+                                                </select>
+                                                <span class="form-error" id="courseDurationError"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Total Course Fee *</label>
+                                                <input type="number" id="courseFee" name="courseFee" min="0">
+                                                <span class="form-error" id="courseFeeError"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Purpose of Loan</label>
+                                        <textarea id="loanPurposeText" name="loanPurposeText" rows="3" placeholder="Please describe the purpose of this loan"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-navigation">
+                                <button type="button" class="btn btn-outline prev-step">Previous</button>
+                                <button type="button" class="btn btn-primary next-step">Next</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Documents -->
+                        <div class="form-step" id="step-4">
+                            <div class="form-section">
+                                <h3>Required Documents</h3>
+                                <div class="document-upload-section">
+                                    <div class="document-type">
+                                        <h4>Identity Proof</h4>
+                                        <div class="document-options">
+                                            <label class="document-option">
+                                                <input type="radio" name="identityProof" value="aadhar">
+                                                Aadhar Card
+                                            </label>
+                                            <label class="document-option">
+                                                <input type="radio" name="identityProof" value="passport">
+                                                Passport
+                                            </label>
+                                            <label class="document-option">
+                                                <input type="radio" name="identityProof" value="driving-license">
+                                                Driving License
+                                            </label>
+                                            <label class="document-option">
+                                                <input type="radio" name="identityProof" value="voter-id">
+                                                Voter ID
+                                            </label>
+                                        </div>
+                                        <div class="file-upload">
+                                            <input type="file" id="identityProofFile" name="identityProofFile" accept=".pdf,.jpg,.jpeg,.png">
+                                            <label for="identityProofFile" class="file-upload-label">
+                                                <i class="fas fa-cloud-upload-alt"></i>
+                                                <span>Click to upload or drag and drop</span>
+                                                <small>PDF, JPG, PNG up to 5MB</small>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="document-type">
+                                        <h4>Address Proof</h4>
+                                        <div class="document-options">
+                                            <label class="document-option">
+                                                <input type="radio" name="addressProof" value="aadhar">
+                                                Aadhar Card
+                                            </label>
+                                            <label class="document-option">
+                                                <input type="radio" name="addressProof" value="utility-bill">
+                                                Utility Bill
+                                            </label>
+                                            <label class="document-option">
+                                                <input type="radio" name="addressProof" value="bank-statement">
+                                                Bank Statement
+                                            </label>
+                                            <label class="document-option">
+                                                <input type="radio" name="addressProof" value="rental-agreement">
+                                                Rental Agreement
+                                            </label>
+                                        </div>
+                                        <div class="file-upload">
+                                            <input type="file" id="addressProofFile" name="addressProofFile" accept=".pdf,.jpg,.jpeg,.png">
+                                            <label for="addressProofFile" class="file-upload-label">
+                                                <i class="fas fa-cloud-upload-alt"></i>
+                                                <span>Click to upload or drag and drop</span>
+                                                <small>PDF, JPG, PNG up to 5MB</small>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="document-type">
+                                        <h4>Income Proof</h4>
+                                        <div class="document-options">
+                                            <label class="document-option">
+                                                <input type="radio" name="incomeProof" value="salary-slip">
+                                                Salary Slip
+                                            </label>
+                                            <label class="document-option">
+                                                <input type="radio" name="incomeProof" value="bank-statement">
+                                                Bank Statement
+                                            </label>
+                                            <label class="document-option">
+                                                <input type="radio" name="incomeProof" value="itr">
+                                                Income Tax Return
+                                            </label>
+                                            <label class="document-option">
+                                                <input type="radio" name="incomeProof" value="form16">
+                                                Form 16
+                                            </label>
+                                        </div>
+                                        <div class="file-upload">
+                                            <input type="file" id="incomeProofFile" name="incomeProofFile" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                            <label for="incomeProofFile" class="file-upload-label">
+                                                <i class="fas fa-cloud-upload-alt"></i>
+                                                <span>Click to upload or drag and drop</span>
+                                                <small>PDF, JPG, PNG up to 5MB (Multiple files allowed)</small>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-navigation">
+                                <button type="button" class="btn btn-outline prev-step">Previous</button>
+                                <button type="button" class="btn btn-primary next-step">Next</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 5: Review & Submit -->
+                        <div class="form-step" id="step-5">
+                            <div class="form-section">
+                                <h3>Review Your Application</h3>
+                                <div class="application-review">
+                                    <div class="review-section">
+                                        <h4>Personal Information</h4>
+                                        <div class="review-grid">
+                                            <div class="review-item">
+                                                <span class="label">Full Name:</span>
+                                                <span class="value" id="review-fullName">-</span>
+                                            </div>
+                                            <div class="review-item">
+                                                <span class="label">Date of Birth:</span>
+                                                <span class="value" id="review-dateOfBirth">-</span>
+                                            </div>
+                                            <div class="review-item">
+                                                <span class="label">Mobile:</span>
+                                                <span class="value" id="review-mobileNumber">-</span>
+                                            </div>
+                                            <div class="review-item">
+                                                <span class="label">Email:</span>
+                                                <span class="value" id="review-emailAddress">-</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="review-section">
+                                        <h4>Employment & Income</h4>
+                                        <div class="review-grid">
+                                            <div class="review-item">
+                                                <span class="label">Employment Type:</span>
+                                                <span class="value" id="review-employmentType">-</span>
+                                            </div>
+                                            <div class="review-item">
+                                                <span class="label">Company:</span>
+                                                <span class="value" id="review-companyName">-</span>
+                                            </div>
+                                            <div class="review-item">
+                                                <span class="label">Monthly Gross Income:</span>
+                                                <span class="value" id="review-grossIncome">-</span>
+                                            </div>
+                                            <div class="review-item">
+                                                <span class="label">Monthly Net Income:</span>
+                                                <span class="value" id="review-netIncome">-</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="review-section">
+                                        <h4>Loan Details</h4>
+                                        <div class="review-grid">
+                                            <div class="review-item">
+                                                <span class="label">Loan Type:</span>
+                                                <span class="value" id="review-loanType">-</span>
+                                            </div>
+                                            <div class="review-item">
+                                                <span class="label">Loan Amount:</span>
+                                                <span class="value" id="review-loanAmount">-</span>
+                                            </div>
+                                            <div class="review-item">
+                                                <span class="label">Tenure:</span>
+                                                <span class="value" id="review-loanTenure">-</span>
+                                            </div>
+                                            <div class="review-item">
+                                                <span class="label">Estimated EMI:</span>
+                                                <span class="value" id="review-estimatedEMI">-</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="terms-section">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="termsAccepted" required>
+                                        I hereby declare that all the information provided is true and correct. I agree to the 
+                                        <a href="#" target="_blank">Terms and Conditions</a> and 
+                                        <a href="#" target="_blank">Privacy Policy</a> of Infinity Bank.
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-navigation">
+                                <button type="button" class="btn btn-outline prev-step">Previous</button>
+                                <button type="submit" class="btn btn-primary" id="submitApplication">
+                                    <span class="btn-text">Submit Application</span>
+                                    <div class="btn-loader" style="display: none;">
+                                        <div class="loader"></div>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Application Success -->
+        <section class="application-success section" id="application-success" style="display: none;">
+            <div class="container">
+                <div class="success-content">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2>Application Submitted Successfully!</h2>
+                    <p>Your loan application has been submitted and is being processed. We will contact you within 24-48 hours.</p>
+                    
+                    <div class="application-details">
+                        <p><strong>Application Reference Number:</strong> <span id="applicationRef">INF-LOAN-2024-00001</span></p>
+                        <p><strong>Loan Type:</strong> <span id="successLoanType">Car Loan</span></p>
+                        <p><strong>Applied Amount:</strong> <span id="successLoanAmount">₹5,00,000</span></p>
+                        <p><strong>Estimated Processing Time:</strong> 3-5 business days</p>
+                    </div>
+
+                    <div class="success-actions">
+                        <button class="btn btn-primary" onclick="window.print()">
+                            <i class="fas fa-print"></i>
+                            Print Application
+                        </button>
+                        <a href="index.html" class="btn btn-outline">
+                            <i class="fas fa-home"></i>
+                            Back to Home
+                        </a>
+                        <button class="btn btn-outline" onclick="location.reload()">
+                            <i class="fas fa-plus"></i>
+                            Apply for Another Loan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-university"></i>
+                        <span>Infinity Bank of India</span>
+                    </div>
+                    <p>Your trusted banking partner since 1999. We provide comprehensive financial solutions to help you achieve your dreams.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.linkedin.com/"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="account-creation.html">Account Opening</a></li>
+                        <li><a href="loan-application.html">Loans</a></li>
+                        <li><a href="credit-card-application.html">Credit Cards</a></li>
+                        <li><a href="debit-card-application.html">Debit Cards</a></li>
+                        <li><a href="internet-banking-login.html">Internet Banking</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 1800 5700</li>
+                        <li><i class="fas fa-envelope"></i> info@infinitybank.in</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Mumbai, Maharashtra, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Infinity Bank of India. All rights reserved. | Privacy Policy | Terms & Conditions</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="loan-application.js"></script>
+</body>
+</html>
